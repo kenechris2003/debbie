@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ──────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --cream:        #FAF6F1;
+  --cream-deep:   #F2EBE0;
+  --maroon:       #5C1A24;
+  --maroon-light: #7A2535;
+  --espresso:     #1A0F0A;
+  --gold:         #C9A96E;
+  --gold-muted:   #B8945A;
+  --ink:          #1C1410;
+  --ink-soft:     #4A3728;
+  --ink-muted:    #7A6355;
+  --hairline:     rgba(28, 20, 16, 0.08);
+  --hairline-mid: rgba(28, 20, 16, 0.14);
+
+  /* Typography scale */
+  --text-eyebrow: 0.625rem;   /* 10px */
+  --text-sm:      0.875rem;   /* 14px */
+  --text-base:    1rem;       /* 16px */
+  --text-lg:      1.125rem;   /* 18px */
+  --text-xl:      1.25rem;    /* 20px */
+  --text-2xl:     1.5rem;     /* 24px */
+  --text-3xl:     1.875rem;   /* 30px */
+  --text-4xl:     2.25rem;    /* 36px */
+  --text-5xl:     3rem;       /* 48px */
+  --text-6xl:     3.75rem;    /* 60px */
+  --text-7xl:     4.5rem;     /* 72px */
+  --text-8xl:     6rem;       /* 96px */
+
+  /* Spacing rhythm */
+  --section-y:    clamp(5rem, 10vw, 10rem);  /* py-20 → py-40 fluid */
+
+  /* Radius system */
+  --radius-sm:    0.5rem;
+  --radius-md:    1rem;
+  --radius-lg:    1.5rem;
+  --radius-xl:    2rem;
+  --radius-pill:  9999px;
+
+  /* Motion */
+  --ease-spring:  cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --duration-fast:   200ms;
+  --duration-base:   400ms;
+  --duration-slow:   700ms;
+  --duration-crawl:  900ms;
+
+  /* Surfaces */
+  --bg:           var(--cream);
+  --fg:           var(--ink);
+}
+
+/* ─── Tailwind theme bridge ──────────────────────────────────── */
+@theme inline {
+  --color-background:   var(--bg);
+  --color-foreground:   var(--fg);
+  --color-cream:        var(--cream);
+  --color-cream-deep:   var(--cream-deep);
+  --color-maroon:       var(--maroon);
+  --color-maroon-light: var(--maroon-light);
+  --color-espresso:     var(--espresso);
+  --color-gold:         var(--gold);
+  --color-ink:          var(--ink);
+  --color-ink-soft:     var(--ink-soft);
+  --color-ink-muted:    var(--ink-muted);
+
+  --font-serif: var(--font-dm-serif);
+  --font-sans:  var(--font-geist-sans);
+  --font-mono:  var(--font-geist-mono);
+
+  --ease-spring: var(--ease-spring);
+  --ease-out:    var(--ease-out);
+}
+
+/* ─── Base reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* ─── Typographic base ───────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-dm-serif), Georgia, serif;
+  font-weight: 400;           /* DM Serif Display is Regular by default */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+p, li, blockquote {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: var(--ink-soft);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Noise/grain overlay (fixed, non-interactive) ───────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+}
+
+/* ─── Scroll entry animation classes ────────────────────────────
+   Add [data-reveal] to any element and toggle [data-visible]
+   via IntersectionObserver to trigger the entrance.             */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  filter: blur(4px);
+  transition:
+    opacity  var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out),
+    filter   var(--duration-slow) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+[data-reveal][data-visible] {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger helpers — apply alongside [data-reveal] */
+[data-delay="1"] { transition-delay: 100ms; }
+[data-delay="2"] { transition-delay: 200ms; }
+[data-delay="3"] { transition-delay: 300ms; }
+[data-delay="4"] { transition-delay: 400ms; }
+[data-delay="5"] { transition-delay: 500ms; }
+
+/* ─── Selection colour ───────────────────────────────────────── */
+::selection {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
+
+/* ─── Scrollbar (Webkit) ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--maroon-light);
+  border-radius: var(--radius-pill);
+}
