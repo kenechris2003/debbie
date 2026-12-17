@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -106,6 +107,11 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Scroll progress bar */}
+        <ScrollProgress
+          className="absolute bottom-0 left-0 h-[2px] bg-[linear-gradient(to_right,var(--maroon),var(--gold))]"
+        />
       </header>
 
       {/* Mobile overlay */}
