@@ -1,23 +1,19 @@
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Expertise from "./components/Expertise";
 import Work from "./components/Work";
-import Testimonials from "./components/Testimonials";
+import Services from "./components/Services";
+import About from "./components/About";
+import Clients from "./components/Clients";
 import Contact from "./components/Contact";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Expertise />
-        <Work />
-        <Testimonials />
-        <Contact />
-      </main>
-    </>
+    <main id="main">
+      <Hero />
+      <Work />
+      <Services />
+      <About />
+      <Clients />
+      <Contact />
+    </main>
   );
 }

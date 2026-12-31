@@ -1,0 +1,40 @@
+@theme static {
+  /* Color. Maroon belongs to Deborah's edits and the main action, nothing else. */
+  --color-paper: #F4F5F6;
+  --color-ink: #1D1E24;
+  --color-soft: #5A5D66;
+  --color-edit: #5C1A24;
+  --color-edit-deep: #43121A;
+  --color-mark: #E9DDDF;
+  --color-rule: #D3D5DA;
+  --color-gold: #C9A96E;
+
+  /* Type */
+  --font-draft: var(--font-literata), Georgia, serif;
+  --font-note: var(--font-schibsted), system-ui, sans-serif;
+  --font-logo: var(--font-dm-serif), Georgia, serif;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-28: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+  --text-40: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-64: clamp(2.25rem, 1.55rem + 3.4vw, 4rem);
+
+  --radius-control: 3px;
+  --ease-pen: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --section: clamp(6rem, 4rem + 8vw, 10rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 38rem;
+  --margin-width: 18rem;
+  --margin-gap: clamp(3rem, 6vw, 6rem);
+  --header: 64px;
+}
