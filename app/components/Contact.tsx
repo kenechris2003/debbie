@@ -32,7 +32,7 @@ export default function Contact() {
   }, []);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("hello@deborahifeoluwa.com").then(() => {
+    navigator.clipboard.writeText("deborahkiitan0728@gmail.com").then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -108,7 +108,7 @@ export default function Contact() {
           >
             {/* Primary email CTA */}
             <a
-              href="mailto:hello@deborahifeoluwa.com"
+              href="mailto:deborahkiitan0728@gmail.com"
               className="group flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-medium
                 transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.32,0.72,0,1)]
                 active:scale-[0.97]"
@@ -177,7 +177,7 @@ export default function Contact() {
             {[
               {
                 label: "LinkedIn",
-                href: "https://linkedin.com/in/deborah-ifeoluwa",
+                href: "https://www.linkedin.com/in/deborah-ifeoluwaaa",
                 icon: (
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                     <path d="M2.5 1A1.5 1.5 0 1 0 2.5 4 1.5 1.5 0 0 0 2.5 1zM1 5.5h3V15H1zM5.5 5.5H8V7s.9-1.5 3-1.5C13 5.5 14 7.2 14 9.5V15h-3v-5c0-1.2-.5-2-1.5-2S8 9 8 10v5H5.5V5.5z"/>

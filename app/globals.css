@@ -168,3 +168,15 @@ body::after {
   background: var(--maroon-light);
   border-radius: var(--radius-pill);
 }
+
+/* Keep the page still while a proof-of-work viewer is open */
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Slide viewer: each slide is as large as the screen allows, centred */
+.viewer-strip { --slide: min(86vw, calc((100dvh - 17.5rem) * 0.8), 40rem); padding-inline: calc(50% - var(--slide) / 2); scrollbar-width: none; }
+.viewer-strip::-webkit-scrollbar { display: none; }
+.viewer-slide { width: var(--slide); }
+@media (max-height: 40rem) {
+  .viewer-thumbs { display: none; }
+  .viewer-strip { --slide: min(86vw, calc((100dvh - 12rem) * 0.8)); }
+}
